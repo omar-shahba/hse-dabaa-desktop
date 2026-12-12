@@ -1,5 +1,5 @@
-const CACHE = 'hse-dabaa-v52';
-const CORE = ['./', 'index.html', 'manifest.webmanifest',
+const CACHE = 'hse-dabaa-desktop-v1';
+const CORE = ['./', 'index.html', 'manifest.webmanifest', 'desktop.css', 'desktop.js',
   'assets/logo-dark-PBSMFZYN.png', 'assets/logo-mark-VENZY6O4.png', 'assets/logo-watanya-color-CMAUDPGE.png', 'assets/logo-watanya-color-OSLFVBBP.png', 'assets/logo-white-2LZDOJWB.png', 'assets/logo-word-PJDNB6HT.png', 'assets/obs-logo.jpg', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png',
   'file-37c258e0.docx', 'file-070c81b7.docx', 'file-b607335a.docx',
   'file-e5a93fe2.docx', 'file-4c4ac195.docx', 'file-6cad8f59.docx',
