@@ -1,0 +1,290 @@
+/* =========================================================
+   نسخة اللاب — هيكل سطح مكتب
+   ملف إضافي فوق app.css: بيغيّر الشكل بس، ومش بيلمس أي كود
+   في نسخة الموبايل ولا بياناتها.
+   ========================================================= */
+
+:root {
+    --side: 284px;
+    --side-bg: #141414;
+    --side-line: rgba(255, 255, 255, .09);
+}
+
+html { background: var(--page); }
+body { background: var(--page); }
+body::before { display: none; }                 /* شريط حالة الآيفون مش محتاجينه على اللاب */
+.filecard { max-width: none !important; margin: 0 !important; height: 100%; background: var(--page); }
+
+/* ---------- الهيكل: سايدبار يمين + محتوى شمال ---------- */
+.app {
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    height: 100vh;
+    height: 100dvh;
+    display: grid;
+    grid-template-columns: var(--side) minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+        "brand title"
+        "nav   main"
+        "foot  main";
+    overflow: hidden;
+    background: var(--page);
+}
+.top { display: contents; }
+
+/* ---------- السايدبار ---------- */
+.brand {
+    grid-area: brand;
+    background: var(--side-bg);
+    padding: 18px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid var(--side-line);
+}
+.brand::after { display: none; }
+.brand-logo { height: 32px; }
+.brand-text strong { font-size: 15px; }
+.brand-text span { font-size: 10px; color: #8E8E98; }
+.gear {
+    margin-inline-start: auto;
+    width: 34px; height: 34px;
+    border-radius: 10px;
+    background: #232323;
+    border-color: #343434;
+    color: #DADADE;
+}
+
+.tabs {
+    grid-area: nav;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 2px;
+    background: var(--side-bg);
+    margin: 0;
+    padding: 10px 10px 16px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    position: static;
+    border: 0;
+    scrollbar-width: thin;
+}
+.tabs a {
+    flex: 0 0 auto;
+    justify-content: flex-start;
+    text-align: start;
+    background: transparent;
+    border: 0;
+    color: #B6B6C0;
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 0 13px;
+    min-height: 42px;
+    border-radius: 10px;
+    border-inline-start: 3px solid transparent;
+    transition: background .14s ease, color .14s ease;
+}
+.tabs a:hover { background: #1E1E1E; color: #fff; }
+.tabs a:active { transform: none; }
+.tabs a.is-on {
+    background: #262626;
+    color: #fff;
+    border-inline-start-color: var(--red);
+    font-weight: 700;
+    box-shadow: none;
+}
+
+.foot {
+    grid-area: foot;
+    background: var(--side-bg);
+    color: #6E6E78;
+    text-align: start;
+    padding: 12px 18px 14px;
+    border-top: 1px solid var(--side-line);
+    font-size: 11px;
+    line-height: 1.9;
+}
+.foot a { color: #9A9AA4; }
+
+/* ---------- شريط العنوان ---------- */
+.titlebar {
+    grid-area: title;
+    margin: 0;
+    padding: 16px 28px 14px;
+    background: var(--page);
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+}
+.titlebar h1 { font-size: 22px; }
+.titlebar p { font-size: 12px; }
+
+/* ---------- منطقة المحتوى ---------- */
+.screen {
+    grid-area: main;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 22px 28px 48px;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 16px;
+    align-content: start;
+    scrollbar-gutter: stable;
+}
+.screen > * { grid-column: 1 / -1; }
+.card { padding: 18px 20px; border-radius: 16px; }
+.card h2 { font-size: 16px; }
+.list-main strong { font-size: 14px; }
+.list-main span { font-size: 11.5px; }
+
+/* ---------- الرئيسية ---------- */
+.facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 2px 20px;
+}
+.facts > div {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    padding: 9px 0;
+    border-bottom: 0;
+    font-size: 13px;
+}
+.facts > div:first-child { padding-top: 9px; }
+.facts b { text-align: start; font-size: 14.5px; }
+
+.tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.tile b { font-size: 28px; }
+
+.screen:has(> .cal-home) > .card:has(.facts) { grid-column: span 5; }
+.screen:has(> .cal-home) > .cal-home { grid-column: span 7; }
+.screen:has(> .cal-home) > .card:has(.quick) { grid-column: span 4; }
+.screen:has(> .cal-home) > .card:not(.cal-home):has(> .list) { grid-column: span 8; }
+
+/* ---------- قوايم عريضة (الشيك ليست والسجلات) ---------- */
+.screen > .card:not(.cal-home) > .list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    column-gap: 22px;
+}
+.card:has(.form-title-en) > .list { gap: 10px; }
+.card:has(.form-title-en) > .list li {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px 14px;
+    background: #fff;
+}
+.card:has(.form-title-en) > .list li:hover { background: var(--grey-1); }
+
+/* كروت السجلات القصيرة (مهمات الوقاية / التوعية) جنب بعض */
+.screen:has(#backup) > .card:has(> .card-head):not(:has(> .list)) { grid-column: span 6; }
+
+/* ---------- المؤشرات ---------- */
+.bars { height: 230px; }
+.screen:has(> .card > .bars) > .card:has(> .kv) { grid-column: span 6; }
+
+/* ---------- شاشة الفحص (النموذج) ---------- */
+/* خانات الهيدر تتوزّع ٣ في السطر زي الورقة: رقم السائق | المقاول | التاريخ */
+.screen:has(> .card > .progress) > .card {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px 14px;
+    align-items: start;
+}
+.screen:has(> .card > .progress) > .card > * { grid-column: 1 / -1; }
+.screen:has(> .card > .progress) .row2 { display: contents; }
+.screen:has(> .card > .progress) .row2 > .field { grid-column: auto; margin-bottom: 0; }
+.screen:has(> .card > .progress) .checks {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 12px;
+    align-items: start;
+}
+.screen:has(> .card > .progress) .check { padding: 12px 14px; }
+.check p.en { font-size: 13.5px; }
+.check p.ar { font-size: 12.5px; }
+.photos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.poster-grid { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+
+/* ---------- الأزرار والخانات ---------- */
+.quick { gap: 10px; }
+.quick > .btn { flex: 0 1 auto; min-width: 140px; padding-inline: 18px; }
+.quick > .btn.wa { flex: 0 1 auto; width: auto; min-width: 200px; }
+.btn.big, .card > .btn.wa { max-width: 520px; }
+.seg button { font-size: 13px; }
+table.reg { width: 100%; }
+table.reg th { font-size: 11.5px; padding: 8px 8px; }
+table.reg td { padding: 6px 8px; font-size: 12.5px; }
+
+/* ---------- شيت الإتمام: نافذة في النص بدل ما تطلع من تحت ---------- */
+.done-sheet { align-items: center; padding: 24px; }
+.done-card { max-width: 520px; border-radius: 20px; }
+
+/* شاشات عريضة أوي: ٣ بنود في السطر */
+@media (min-width: 1700px) {
+    .screen:has(> .card > .progress) .checks { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* ---------- لوحة المفاتيح ---------- */
+.tabs a:focus-visible,
+.btn:focus-visible,
+.gear:focus-visible,
+.link:focus-visible,
+.list li:focus-visible,
+.tile:focus-visible,
+.poster:focus-visible,
+.seg button:focus-visible {
+    outline: 2px solid var(--red);
+    outline-offset: 2px;
+}
+
+/* ---------- شاشة أصغر (نافذة مصغّرة) ---------- */
+@media (max-width: 1180px) {
+    :root { --side: 236px; }
+    .screen { padding: 18px 20px 40px; gap: 14px; }
+    .screen:has(> .card > .progress) .checks { grid-template-columns: 1fr; }
+    .screen:has(> .cal-home) > .card:has(.facts) { grid-column: span 12; }
+    .screen:has(> .cal-home) > .cal-home { grid-column: span 12; }
+    .screen:has(> .cal-home) > .card:has(.quick) { grid-column: span 12; }
+    .screen:has(> .cal-home) > .card:not(.cal-home):has(> .list) { grid-column: span 12; }
+    .screen:has(> .card > .bars) > .card:has(> .kv) { grid-column: span 12; }
+    .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 900px) {
+    .app {
+        display: block;
+        height: auto;
+        min-height: 100vh;
+        overflow: visible;
+        padding: 0 12px !important;
+    }
+    .top { display: block; }
+    .brand { margin: 0 -12px; padding: 14px; }
+    .titlebar { padding: 14px 2px 10px; border-bottom: 0; }
+    .tabs {
+        flex-direction: row;
+        overflow-x: auto;
+        overflow-y: hidden;
+        margin: 0 -12px 12px;
+        padding: 8px 12px;
+    }
+    .tabs a {
+        border: 1px solid var(--grey-3);
+        border-radius: 999px;
+        background: #fff;
+        color: #55555C;
+        min-height: 38px;
+        padding: 0 13px;
+    }
+    .tabs a.is-on { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .foot { margin: 0 -12px; text-align: center; }
+    .screen { display: block; padding: 0 0 40px; }
+    .screen > * { margin-bottom: 12px; }
+    .screen > .card:not(.cal-home) > .list { grid-template-columns: 1fr; }
+}
