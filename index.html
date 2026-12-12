@@ -3,39 +3,29 @@
 <head>
 <meta charset="utf-8" />
 <meta name="color-scheme" content="light" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>سلامة الموقع - الضبعة</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>سلامة الضبعة — نسخة اللاب</title>
+<meta name="description" content="نظام السلامة والصحة المهنية لموقع الضبعة — السويدي وطنية · نسخة سطح المكتب" />
 <meta name="theme-color" content="#141414" />
 <link rel="manifest" href="manifest.webmanifest" />
-<link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3)" href="assets/splash/1170x2532.png" />
-<link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3)" href="assets/splash/1179x2556.png" />
-<link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3)" href="assets/splash/1284x2778.png" />
-<link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3)" href="assets/splash/1290x2796.png" />
-<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3)" href="assets/splash/1125x2436.png" />
-<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3)" href="assets/splash/1242x2688.png" />
-<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2)" href="assets/splash/828x1792.png" />
-<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2)" href="assets/splash/750x1334.png" />
+<link rel="icon" href="icons/icon-192.png" />
 <link rel="apple-touch-icon" href="icons/icon-180.png" />
-<meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<meta name="apple-mobile-web-app-title" content="سلامة الضبعة" />
-<meta name="application-name" content="سلامة الضبعة" />
+<meta name="application-name" content="سلامة الضبعة (لاب)" />
 <link rel="preload" as="image" href="assets/logo-mark-VENZY6O4.png" />
 <link rel="preload" as="image" href="assets/logo-word-PJDNB6HT.png" />
-<link rel="stylesheet" href="app.css?v=52" />
+<link rel="stylesheet" href="app.css?v=1" />
+<link rel="stylesheet" href="desktop.css?v=1" />
 <style>
   html, body { margin: 0; background: #F6F6F7; -webkit-text-size-adjust: 100%; }
-  body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
-  .filecard { max-width: 520px; margin: 0 auto; }
+  .filecard { max-width: none; margin: 0; }
 </style>
 </head>
 <body>
 <div id="root"></div>
-<div id="bootfail" style="display:none;position:fixed;inset:0;z-index:9999;background:#F6F6F7;padding:28px 20px;font-family:-apple-system,'SF Arabic',Tahoma,sans-serif;text-align:center">
-  <p style="font-size:16px;font-weight:700;color:#141414;margin:70px 0 8px">التطبيق مش فاتح</p>
-  <p style="font-size:13px;color:#71717A;margin:0 auto 18px;max-width:320px;line-height:1.7">غالبًا النت قطع والتحديث مكملش. دوس الزرار وهيفتح بآخر نسخة متخزنة على الجهاز، وبياناتك (الملاحظات والتقارير) مش هتتأثر.</p>
-  <button id="bootretry" style="min-height:48px;padding:0 24px;border:0;border-radius:12px;background:#141414;color:#fff;font-size:15px;font-weight:700">افتح التطبيق</button>
+<div id="bootfail" style="display:none;position:fixed;inset:0;z-index:9999;background:#F6F6F7;padding:28px 20px;font-family:'Cairo',Tahoma,sans-serif;text-align:center">
+  <p style="font-size:17px;font-weight:700;color:#141414;margin:90px 0 8px">البرنامج مش فاتح</p>
+  <p style="font-size:13px;color:#71717A;margin:0 auto 18px;max-width:360px;line-height:1.8">غالبًا النت قطع والتحديث مكمّلش. دوس الزرار وهيفتح بآخر نسخة متخزنة على الجهاز، وبياناتك (الفحوصات والملاحظات والتقارير) مش هتتأثر.</p>
+  <button id="bootretry" style="min-height:46px;padding:0 26px;border:0;border-radius:12px;background:#141414;color:#fff;font-size:15px;font-weight:700;cursor:pointer">افتح البرنامج</button>
 </div>
 <script>
   (function () {
@@ -48,7 +38,7 @@
     function load(bust) {
       var s = document.createElement('script');
       s.type = 'module';
-      s.src = 'app.js?v=52' + (bust ? '&r=' + bust : '');
+      s.src = 'app.js?v=1' + (bust ? '&r=' + bust : '');
       s.onload = function () { loaded = true; if (booted()) stop(); };
       s.onerror = next;
       document.body.appendChild(s);
@@ -74,7 +64,7 @@
     setTimeout(function () { if (!ok && !loaded && !booted()) next(); }, 14000);
     document.getElementById('bootretry').addEventListener('click', function () {
       var tried = null;
-      try { tried = sessionStorage.getItem('hse.boottry'); } catch (err) {}
+      try { tried = sessionStorage.getItem('hse-desk-boottry'); } catch (err) {}
       if (tried && window.caches) {
         caches.keys().then(function (ks) { return Promise.all(ks.map(function (k) { return caches.delete(k); })); })
           .then(function () { return (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) ? navigator.serviceWorker.getRegistrations() : []; })
@@ -83,7 +73,7 @@
           .catch(function () { location.reload(); });
         return;
       }
-      try { sessionStorage.setItem('hse.boottry', '1'); } catch (err) {}
+      try { sessionStorage.setItem('hse-desk-boottry', '1'); } catch (err) {}
       location.reload();
     });
     if ('serviceWorker' in navigator) {
@@ -94,12 +84,12 @@
         navigator.serviceWorker.addEventListener('controllerchange', function () {
           if (!had || rl) return;
           var done = null;
-          try { done = sessionStorage.getItem('hse.reloaded'); } catch (err) {}
+          try { done = sessionStorage.getItem('hse-desk-reloaded'); } catch (err) {}
           if (done) return;
           rl = true;
           setTimeout(function () {
             if (document.visibilityState !== 'visible') return;
-            try { sessionStorage.setItem('hse.reloaded', '1'); } catch (err) {}
+            try { sessionStorage.setItem('hse-desk-reloaded', '1'); } catch (err) {}
             location.reload();
           }, 1500);
         });
@@ -107,5 +97,6 @@
     }
   })();
 </script>
+<script defer src="desktop.js?v=1"></script>
 </body>
 </html>
